@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrintStub — Cinema ticket maker</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css">
+<header><div class="bar"><div class="logo"><svg viewBox="0 0 60 44" fill="currentColor"><path d="M1 2h58v13a7 7 0 000 14v13H1V29a7 7 0 000-14Z"/><path fill="var(--paper)" d="M23 8l4 9 10 1-8 7 2 10-8-5-9 5 3-10-8-7 10-1Z"/><path stroke="var(--paper)" stroke-width="3" stroke-dasharray="4 3" d="M43 1v42"/></svg>PrintStub</div><div class="stripe"></div><button id="fresh" data-i="plus">New ticket</button><button class="black" id="collection" data-i="stack">Collection <b id="count">0</b></button></div></header>
+<main>
+<aside>
+<section><h2><i>01</i>Movie<button class="link" id="manual" data-i="pen">Manual entry</button></h2>
+<div class="search"><span data-i="search"></span><input id="query" placeholder="Search for a movie…" aria-label="Search TMDB" autocomplete="off"><button id="clear" aria-label="Clear search" data-i="x"></button><div id="results" hidden></div></div>
+<div id="meta"></div>
+<div id="custom" hidden><label>Title<input id="title" maxlength="150"></label><div class="pair"><label>Year<input id="year" maxlength="4"></label><label>Language<input id="lang" maxlength="32"></label></div></div>
+</section>
+<section><h2><i>02</i>Artwork<button class="link" data-i="upload" id="upload">Upload</button></h2><input type="file" accept="image/*" id="file" hidden><div id="filters"></div><div id="art"></div></section>
+<section id="details"><h2><i>03</i>Show details</h2>
+<label>Theatre<input id="theatre" placeholder="Cinema name"></label>
+<div class="pair"><label>Date<input id="date" type="date"></label><label>Showtime<input id="time" type="time"></label></div>
+<div class="trio"><label>Screen<input id="screen" maxlength="10"></label><label>Seat<input id="seat" maxlength="15"></label><label>Price (₹)<input id="price" type="number" min="0" step=".01"></label></div>
+<label>Watched with<input id="with" placeholder="Solo, friends, family…"></label>
+<div class="rating">My rating<div id="stars"></div></div><label>One-line review<input id="review" maxlength="100" placeholder="Your thoughts on the film…"></label></section></aside>
+<article><div class="stage"><div class="stagehead"><strong>Live preview</strong><button id="zoom" data-i="zoom" aria-label="Enlarge preview"></button></div>
+<div class="print"><canvas id="ticket" width="2100" height="900" aria-label="Ticket preview"></canvas></div>
+<div class="measure">7 × 3 IN &nbsp; / &nbsp; 300 DPI</div></div>
+<div class="design"><h2>Template</h2><div id="templates"></div>
+<div class="colours"><h2>Inks</h2><div id="inks"></div><button class="link" id="auto" data-i="magic">Auto colours</button></div>
+<div class="actions"><button id="save" class="red" data-i="save">Save ticket</button><button id="export" data-i="download">Export</button></div></div></article>
+</main>
+<footer><img src="/tmdb.svg" alt="TMDB">This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<dialog><button id="close" aria-label="Close" data-i="x"></button><div id="content"></div></dialog><div role="status" id="toast" hidden></div>
+<script src="/render.js"></script><script src="/app.js"></script><script src="/print.js"></script></html>
